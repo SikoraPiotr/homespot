@@ -1,0 +1,389 @@
+{
+    "hero": {
+        "slogan": "TWOJE MIEJSCE ZWANE DOMEM",
+        "backgroundAlt": "Panorama centrum Poznania",
+        "socialHeading": "Bądź na bieżąco",
+        "backgroundImage": "/media/home-hero.jpg"
+    },
+    "home": {
+        "intro": {
+            "title": "Różne drogi - wspólny kierunek",
+            "ctaHref": "/o-nas",
+            "eyebrow": "O nas",
+            "ctaLabel": "Poznaj naszą historię",
+            "paragraphs": [
+                "Homespot to różne doświadczenia życiowe, które łączy wspólna idea. Wierzymy, że skuteczne pośrednictwo zaczyna się od zrozumienia człowieka, a nie samej oferty.",
+                "W tej drodze towarzyszymy Ci na każdym jej etapie, w partnerskich relacjach, spokoju i w pełni bezpieczeństwa."
+            ]
+        },
+        "tiles": [
+            {
+                "id": "services",
+                "href": "/uslugi",
+                "title": "Usługi",
+                "imageAlt": "Nowoczesne wnętrze mieszkania",
+                "imageSrc": "/media/home-tile-services.jpg",
+                "description": "Sprzedaż, wynajem, finansowanie i analiza rynku."
+            },
+            {
+                "id": "offers",
+                "href": "/oferty",
+                "title": "Oferty",
+                "imageAlt": "Klucze do nieruchomości",
+                "imageSrc": "/media/home-tile-offers.jpg",
+                "description": "Aktualne nieruchomości w Poznaniu i okolicach."
+            },
+            {
+                "id": "team",
+                "href": "/zespol",
+                "title": "Zespół",
+                "imageAlt": "Spotkanie zespołu Homespot",
+                "imageSrc": "/media/home-tile-team.jpg",
+                "description": "Trzy osoby, jeden standard obsługi."
+            },
+            {
+                "id": "contact",
+                "href": "/kontakt",
+                "title": "Kontakt",
+                "imageAlt": "Salon z dużymi oknami",
+                "imageSrc": "/media/home-tile-contact.jpg",
+                "description": "Grochowska 63. Napisz lub zadzwoń."
+            }
+        ],
+        "process": {
+            "steps": [
+                {
+                    "id": "contact",
+                    "text": "Rozmawiamy o Twojej sytuacji i oczekiwaniach.",
+                    "title": "Pierwszy kontakt"
+                },
+                {
+                    "id": "needs",
+                    "text": "Słuchamy, analizujemy i dopasowujemy rozwiązania do Twoich potrzeb.",
+                    "title": "Poznanie potrzeb"
+                },
+                {
+                    "id": "goals",
+                    "text": "Wspólnie ustalamy konkretny cel i plan działania.",
+                    "title": "Określenie celów"
+                },
+                {
+                    "id": "strategy",
+                    "text": "Przekładamy ustalenia na konkretne działania i harmonogram.",
+                    "title": "Wdrożenie strategii"
+                },
+                {
+                    "id": "delivery",
+                    "text": "Działamy zgodnie z planem, dbając o sprawny i bezpieczny proces.",
+                    "title": "Realizacja zadań"
+                },
+                {
+                    "id": "negotiation",
+                    "text": "Dbamy o Twoje interesy i wypracowujemy najlepsze warunki.",
+                    "title": "Negocjacje"
+                },
+                {
+                    "id": "formalities",
+                    "text": "Kompletujemy dokumenty, koordynujemy proces i czuwamy nad jego bezpieczeństwem.",
+                    "title": "Formalności"
+                },
+                {
+                    "id": "success",
+                    "text": "Finalizujemy transakcję i osiągamy wspólnie wyznaczony cel.",
+                    "title": "Sukces"
+                }
+            ],
+            "title": "Jesteśmy z Tobą na każdym etapie",
+            "eyebrow": "Proces"
+        }
+    },
+    "meta": {
+        "title": "Homespot Nieruchomości | Twoje miejsce zwane domem",
+        "description": "Homespot Nieruchomości w Poznaniu. Sprzedaż, zakup, wynajem, zarządzanie najmem, finansowanie, inwestycje i analiza rynku."
+    },
+    "team": {
+        "intro": "Zadbamy o Twój interes.",
+        "title": "Kto tworzy Homespot?",
+        "eyebrow": "Zespół",
+        "members": [
+            {
+                "id": "member-mateusz",
+                "name": "Mateusz Fąfara",
+                "role": "Pośrednik, współwłaściciel",
+                "email": "m.fafara@homespot.com.pl",
+                "phone": "+48 791 112 783",
+                "license": "nr licencji PFRN 31325",
+                "imageAlt": "Portret Mateusza Fąfary",
+                "imageSrc": "/media/team-mateusz-v2.jpg"
+            },
+            {
+                "id": "member-mikolaj",
+                "name": "Mikołaj Mikita",
+                "role": "Pośrednik, współwłaściciel",
+                "email": "m.mikita@homespot.com.pl",
+                "phone": "+48 792 999 041",
+                "license": "",
+                "imageAlt": "Portret Mikołaja Mikity",
+                "imageSrc": "/media/team-mikolaj-v2.jpg"
+            },
+            {
+                "id": "member-oskar",
+                "name": "Oskar Stefański",
+                "role": "Pośrednik, współwłaściciel",
+                "email": "o.stefanski@homespot.com.pl",
+                "phone": "+48 798 729 923",
+                "license": "",
+                "imageAlt": "Portret Oskara Stefańskiego",
+                "imageSrc": "/media/upload-b41fe1b09a561f4c.jpg"
+            }
+        ],
+        "joinText": "Chcesz dołączyć do naszego zespołu?",
+        "joinEmail": "biuro@homespot.com.pl",
+        "pageHeroAlt": "Zespół Homespot - Mateusz, Mikołaj i Oskar",
+        "joinLinkLabel": "Napisz!",
+        "pageHeroImage": "/media/home-tile-team.jpg"
+    },
+    "about": {
+        "lead": "Znajdźmy wspólnie „Twoje miejsce zwane domem”.",
+        "title": "Homespot Nieruchomości",
+        "eyebrow": "O nas",
+        "sections": [
+            {
+                "id": "idea",
+                "title": "Więcej niż cztery ściany",
+                "eyebrow": "Idea",
+                "imageAlt": "Jasne wnętrze z niebieską sofą",
+                "imageSrc": "/media/about-1.jpg",
+                "highlight": "Skuteczne pośrednictwo zaczyna się od zrozumienia drugiego człowieka.",
+                "paragraphs": [
+                    "W Homespot Nieruchomości wierzymy, że dom to coś więcej niż cztery ściany i pusty adres. To miejsce, z którym wiążemy plany, wspomnienia i marzenia.",
+                    "Nie zawsze od razu wiemy, czego szukamy. Czasem dopiero na swojej drodze odkrywamy miejsce, które okazuje się dokładnie tym, którego potrzebowaliśmy. Dostrzegamy w nieruchomościach nie tylko ich obecny charakter, ale również możliwości, jakie ze sobą niosą. A największą satysfakcję daje nam moment, w którym właściwe miejsce spotyka właściwego człowieka."
+                ],
+                "highlightLabel": "Rozmowa i komunikacja"
+            },
+            {
+                "id": "origin",
+                "title": "Home + spot",
+                "eyebrow": "Geneza",
+                "imageAlt": "Elegancki salon z dużymi oknami",
+                "imageSrc": "/media/about-2.jpg",
+                "highlight": "Słuchamy, doradzamy i szukamy rozwiązań dopasowanych do Twoich potrzeb.",
+                "paragraphs": [
+                    "Homespot to nazwa, która odzwierciedla naszą filozofię działania. Powstała z połączenia dwóch słów: „home”, czyli „dom”, oraz „spot”, czyli „miejsce”, a także (jako czasownik) „dostrzec”, „zauważyć” i „odnaleźć”.",
+                    "Nie chodzi wyłącznie o znalezienie nieruchomości, lecz o dostrzeżenie jej potencjału, odkrycie tego, co naprawdę ważne dla klienta, i połączenie właściwych ludzi z właściwym miejscem."
+                ],
+                "highlightLabel": "Opieka i profesjonalizm"
+            },
+            {
+                "id": "partnership",
+                "title": "Twój partner na każdym etapie",
+                "eyebrow": "Partnerstwo",
+                "imageAlt": "Przytulne wnętrze domu",
+                "imageSrc": "/media/about-3.jpg",
+                "paragraphs": [
+                    "W codziennej pracy stawiamy na profesjonalizm, zaangażowanie, partnerskie relacje i wzajemne zaufanie. Łączymy doświadczenie z indywidualnym podejściem, dbając o to, aby proces kupna, sprzedaży czy wynajmu nieruchomości był możliwie prosty i jak najbardziej komfortowy.",
+                    "Chcemy, aby nasi klienci czuli, że mają po swojej stronie ludzi, którym mogą powierzyć swoje plany i którzy pomogą im płynnie przejść przez kolejne etapy transakcji.",
+                    "Homespot to dla nas coś więcej niż nazwa biura. To sposób myślenia o nieruchomościach i ludziach, którzy za nimi stoją. To satysfakcja z momentu, w którym poszukiwania dobiegają końca, a ktoś może powiedzieć: „To jest właśnie to miejsce”.",
+                    "Nie zawsze łatwo znaleźć to, czego się szuka. Czasem trzeba po prostu wiedzieć, gdzie i jak patrzeć. My jesteśmy po to, aby Ci w tym pomóc."
+                ]
+            }
+        ],
+        "closingText": "Wspólnie znajdźmy - „Twoje miejsce zwane domem!”.",
+        "pageHeroAlt": "Nowoczesny salon z kuchnią",
+        "closingTitle": "Homespot Nieruchomości",
+        "pageHeroImage": "/media/about-1.jpg"
+    },
+    "offers": {
+        "items": [
+            {
+                "id": "apartments-sale",
+                "href": "https://homespot-nieruchomosci.nieruchomosci-online.pl/szukaj.html?3,mieszkanie,sprzedaz&q=",
+                "title": "Mieszkania na sprzedaż",
+                "imageAlt": "Mieszkanie na sprzedaż",
+                "imageSrc": "/media/offers-apartments-v2.jpg"
+            },
+            {
+                "id": "houses-sale",
+                "href": "https://homespot-nieruchomosci.nieruchomosci-online.pl/szukaj.html?3,dom,sprzedaz&q=",
+                "title": "Domy na sprzedaż",
+                "imageAlt": "Dom na sprzedaż",
+                "imageSrc": "/media/offers-houses-v2.jpg"
+            },
+            {
+                "id": "plots-sale",
+                "href": "https://homespot-nieruchomosci.nieruchomosci-online.pl/szukaj.html?3,dzialka,sprzedaz&q=",
+                "title": "Działki na sprzedaż",
+                "imageAlt": "Działka na sprzedaż",
+                "imageSrc": "/media/offers-plots.jpg"
+            },
+            {
+                "id": "rentals",
+                "href": "https://homespot-nieruchomosci.nieruchomosci-online.pl/szukaj.html?3,,wynajem&q=",
+                "title": "Nieruchomości na wynajem",
+                "imageAlt": "Nieruchomość na wynajem",
+                "imageSrc": "/media/offers-rent-v2.jpg"
+            }
+        ],
+        "title": "Zapoznaj się z naszym portfolio",
+        "ctaHref": "https://homespot-nieruchomosci.nieruchomosci-online.pl",
+        "eyebrow": "Oferty",
+        "ctaLabel": "Zobacz oferty",
+        "description": "Wybierz poniżej poszukiwany rodzaj nieruchomości",
+        "pageHeroAlt": "Salon w mieszkaniu na sprzedaż",
+        "pageHeroImage": "/media/offers-apartments-v2.jpg"
+    },
+    "social": [
+        {
+            "id": "instagram",
+            "href": "https://www.instagram.com/homespot.nieruchomosci/",
+            "label": "Instagram"
+        },
+        {
+            "id": "facebook",
+            "href": "https://www.facebook.com/homespotnieruchomosci/",
+            "label": "Facebook"
+        },
+        {
+            "id": "linkedin",
+            "href": "https://www.linkedin.com/",
+            "label": "LinkedIn"
+        }
+    ],
+    "contact": {
+        "email": "biuro@homespot.com.pl",
+        "title": "Formularz kontaktowy",
+        "eyebrow": "Kontakt",
+        "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Grochowska+63%2C+60-339+Pozna%C5%84",
+        "formSuccess": "Dziękujemy. Wiadomość została wysłana. Odezwemy się wkrótce na podany adres e-mail.",
+        "officeTitle": "Homespot Nieruchomości",
+        "pageHeroAlt": "Panorama centrum Poznania",
+        "addressLines": [
+            "Grochowska 63",
+            "60-339 Poznań"
+        ],
+        "mapsEmbedUrl": "https://www.google.com/maps?q=Grochowska+63,+60-339+Pozna%C5%84&output=embed",
+        "pageHeroImage": "/media/home-hero.jpg"
+    },
+    "reviews": {
+        "lead": "Poznaj opinie osób, które nam zaufały",
+        "items": [
+            {
+                "id": "review-marta",
+                "quote": "Szukaliśmy mieszkania w Poznaniu bez pośpiechu i bez presji. Homespot tłumaczył każdy krok tak, że decyzja była nasza, a formalności przestały straszyć.",
+                "author": "Marta W.",
+                "rating": 5
+            },
+            {
+                "id": "review-tomasz",
+                "quote": "Przy domu pod miastem liczyła się konkretna rozmowa, nie folder ze zdjęciami. Dostaliśmy uczciwy obraz miejsca i wsparcie aż do kluczy.",
+                "author": "Tomasz L.",
+                "rating": 5
+            },
+            {
+                "id": "review-agnieszka",
+                "quote": "Wynajem ogarnęli sprawnie i po ludzku. Warunki były jasne, a ja nie musiałam sama gonić dokumentów.",
+                "author": "Agnieszka R.",
+                "rating": 5
+            },
+            {
+                "id": "review-jakub",
+                "quote": "Sprzedaż mieszkania zwykle jest nerwowa. Tutaj ktoś naprawdę stał po naszej stronie i doprowadził sprawę do końca.",
+                "author": "Jakub D.",
+                "rating": 5
+            }
+        ],
+        "title": "Zobacz co mówią o nas inni",
+        "eyebrow": "Opinie",
+        "pageHeroAlt": "Opinia pięciogwiazdkowa na telefonie",
+        "pageHeroImage": "/media/reviews-hero.jpg"
+    },
+    "services": {
+        "lead": "Jesteśmy tam gdzie nas potrzebujesz",
+        "items": [
+            {
+                "id": "sale-buy",
+                "title": "Sprzedaż | Zakup",
+                "imageAlt": "Nowoczesny dom o zmierzchu, sprzedaż i zakup",
+                "imageSrc": "/media/service-sale-buy.jpg",
+                "subtitle": "Dobre decyzje zaczynają się od właściwego partnera.",
+                "description": "Prowadzimy transakcje z dbałością o każdy szczegół. Łączymy znajomość rynku, przemyślaną strategię i skuteczne negocjacje, aby pomóc Ci osiągnąć najlepszy możliwy rezultat."
+            },
+            {
+                "id": "rent",
+                "title": "Wynajem | Najem",
+                "imageAlt": "Jasne mieszkanie gotowe na wynajem",
+                "imageSrc": "/media/service-rent.jpg",
+                "subtitle": "Właściwa nieruchomość. Właściwi ludzie. Dobre warunki.",
+                "description": "Pomagamy znaleźć nieruchomość dopasowaną do Twoich potrzeb lub najemcę, któremu możesz zaufać. Dbamy o sprawny proces, przejrzyste warunki i bezpieczeństwo współpracy."
+            },
+            {
+                "id": "management",
+                "title": "Zarządzanie najmem",
+                "imageAlt": "Klucze i plan budynku, zarządzanie najmem",
+                "imageSrc": "/media/service-management.jpg",
+                "subtitle": "Twoja nieruchomość. Nasza odpowiedzialność.",
+                "description": "Zarządzamy najmem kompleksowo, dbając o relacje z najemcami, bieżące sprawy i sprawną obsługę nieruchomości. Ty zachowujesz kontrolę nad swoją inwestycją, oszczędzając czas i energię."
+            },
+            {
+                "id": "finance",
+                "title": "Finansowanie",
+                "imageAlt": "Dokumenty i kalkulator na biurku, finansowanie",
+                "imageSrc": "/media/service-finance.jpg",
+                "subtitle": "Kapitał, który otwiera możliwości.",
+                "description": "Pomagamy analizować dostępne rozwiązania finansowe i dopasować je do Twoich planów. Wspieramy Cię w przygotowaniu do zakupu, aby decyzje dotyczące finansowania były świadome i przemyślane."
+            },
+            {
+                "id": "invest",
+                "title": "Inwestycje",
+                "imageAlt": "Nowoczesna zabudowa o zmierzchu, inwestycje",
+                "imageSrc": "/media/service-invest.jpg",
+                "subtitle": "Dostrzegamy potencjał. Budujemy wartość.",
+                "description": "Analizujemy nieruchomości pod kątem rentowności, ryzyka i możliwości wzrostu wartości. Pomagamy przekładać cele inwestycyjne na konkretne strategie, oparte na danych, doświadczeniu i znajomości rynku."
+            },
+            {
+                "id": "analysis",
+                "title": "Analiza rynku",
+                "imageAlt": "Mapa miasta i lupa, analiza rynku",
+                "imageSrc": "/media/service-analysis.jpg",
+                "subtitle": "Wiedza, która daje przewagę.",
+                "description": "Łączymy analizę cen, trendów i lokalnych uwarunkowań, aby lepiej ocenić wartość nieruchomości oraz jej potencjał. Dostarczamy argumentów, które pomagają podejmować decyzje oparte na faktach, a nie przypuszczeniach."
+            }
+        ],
+        "title": "Sprawdź czym się zajmujemy",
+        "eyebrow": "Usługi",
+        "pageHeroAlt": "Nowoczesne wnętrze mieszkania",
+        "pageHeroImage": "/media/home-tile-services.jpg"
+    },
+    "navigation": [
+        {
+            "id": "about",
+            "href": "/o-nas",
+            "label": "O nas"
+        },
+        {
+            "id": "services",
+            "href": "/uslugi",
+            "label": "Usługi"
+        },
+        {
+            "id": "offers",
+            "href": "/oferty",
+            "label": "Oferty"
+        },
+        {
+            "id": "reviews",
+            "href": "/opinie",
+            "label": "Opinie"
+        },
+        {
+            "id": "team",
+            "href": "/zespol",
+            "label": "Zespół"
+        },
+        {
+            "id": "contact",
+            "href": "/kontakt",
+            "label": "Kontakt"
+        }
+    ]
+}

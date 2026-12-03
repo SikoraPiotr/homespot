@@ -21,7 +21,7 @@ export function SiteShell({ navigation, social, children }: SiteShellProps) {
       <main className="page__main" id="main">
         {children}
       </main>
-      <SiteFooter />
+      <SiteFooter social={social} />
     </div>
   );
 }

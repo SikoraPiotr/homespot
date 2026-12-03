@@ -1,13 +1,14 @@
 import type { NextConfig } from "next";
 
 const isStaticExport = process.env.STATIC_EXPORT === "1";
+const staticBasePath = process.env.STATIC_ROOT === "1" ? "" : "/homespot";
 
 const nextConfig: NextConfig = {
   ...(isStaticExport
       ? {
         output: "export" as const,
         trailingSlash: true,
-        basePath: "/homespot",
+        ...(staticBasePath ? { basePath: staticBasePath } : {}),
       }
     : {}),
   images: {

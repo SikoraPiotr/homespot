@@ -42,6 +42,8 @@ next-env.d.ts
 
 .env*.local
 .data/
+php/data/config.local.php
+php/data/config.php
 
 
 # static deploy artifacts

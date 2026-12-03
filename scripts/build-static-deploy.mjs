@@ -10,7 +10,8 @@ import { fileURLToPath } from "node:url";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const appDir = path.join(root, "src", "app");
-const deployDir = path.join(root, "deploy", "homespot");
+const forRoot = process.env.STATIC_ROOT === "1";
+const deployDir = path.join(root, "deploy", forRoot ? "homepl" : "homespot");
 const apiPath = path.join(appDir, "api");
 const adminPath = path.join(appDir, "admin");
 const apiBackup = path.join(root, ".deploy-stash", "api");
@@ -62,13 +63,14 @@ async function restoreServerRoutes() {
 }
 
 async function writeHtaccess() {
-  const htaccess = `# Homespot — statyczny podgląd w /homespot/
+  const base = forRoot ? "/" : "/homespot/";
+  const htaccess = `# Homespot — statyczny podgląd
 Options -Indexes
 DirectoryIndex index.html
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  RewriteBase /homespot/
+  RewriteBase ${base}
 
   # Pliki i katalogi bez zmian
   RewriteCond %{REQUEST_FILENAME} -f [OR]
@@ -118,9 +120,12 @@ async function main() {
     await stashServerRoutes();
     stashed = true;
 
-    console.log("→ Build statyczny (basePath /homespot)…");
+    console.log(`→ Build statyczny (basePath ${forRoot ? "/" : "/homespot"})…`);
     run("npm", ["run", "check:copy"]);
-    run("npx", ["next", "build"], { STATIC_EXPORT: "1" });
+    run("npx", ["next", "build"], {
+      STATIC_EXPORT: "1",
+      ...(forRoot ? { STATIC_ROOT: "1" } : {}),
+    });
     await packageOut();
   } catch (error) {
     const outDir = path.join(root, "out");
