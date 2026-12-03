@@ -1,0 +1,4 @@
+version=2026-12-03-panel
+git=6ef5a7c
+built=2026-12-03
+files=php
