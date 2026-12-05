@@ -1,14 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { Button } from "@/components/atoms/Button/Button";
 import type { ReviewItem, SiteContent } from "@/types/content";
 
 type ReviewsProps = {
   content: SiteContent["reviews"];
 };
-
-const GAP_PX = 16;
 
 function ReviewCard({ review }: { review: ReviewItem }) {
   const filled = "★".repeat(review.rating);
@@ -56,9 +54,7 @@ function useVisibleCount() {
 export function Reviews({ content }: ReviewsProps) {
   const visible = useVisibleCount();
   const [index, setIndex] = useState(0);
-  const [step, setStep] = useState(0);
   const [reduceMotion, setReduceMotion] = useState(false);
-  const viewportRef = useRef<HTMLDivElement>(null);
   const total = content.items.length;
   const maxIndex = Math.max(0, total - visible);
 
@@ -74,24 +70,6 @@ export function Reviews({ content }: ReviewsProps) {
     return () => media.removeEventListener("change", sync);
   }, []);
 
-  useEffect(() => {
-    const node = viewportRef.current;
-    if (!node) {
-      return;
-    }
-
-    const measure = () => {
-      const width = node.clientWidth;
-      const itemWidth = (width - (visible - 1) * GAP_PX) / visible;
-      setStep(itemWidth + GAP_PX);
-    };
-
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [visible, total]);
-
   if (total === 0) {
     return (
       <section className="section section--fog" aria-label="Lista opinii">
@@ -104,7 +82,6 @@ export function Reviews({ content }: ReviewsProps) {
 
   const canPrev = index > 0;
   const canNext = index < maxIndex;
-  const offset = step * index;
 
   return (
     <section className="section section--fog" aria-label="Lista opinii">
@@ -136,14 +113,18 @@ export function Reviews({ content }: ReviewsProps) {
 
           <div
             className="reviews__viewport"
-            ref={viewportRef}
-            style={{ ["--reviews-visible" as string]: String(visible), ["--reviews-gap" as string]: `${GAP_PX}px` }}
+            style={
+              {
+                ["--reviews-visible"]: String(visible),
+                ["--reviews-gap"]: "16px",
+                ["--reviews-index"]: String(index),
+              } as CSSProperties
+            }
           >
             <div
               className={
                 reduceMotion ? "reviews__track reviews__track--instant" : "reviews__track"
               }
-              style={{ transform: `translate3d(-${offset}px, 0, 0)` }}
             >
               {content.items.map((review) => (
                 <div className="reviews__item" key={review.id}>

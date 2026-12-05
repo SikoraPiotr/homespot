@@ -43,17 +43,28 @@
 .offer-card__media {
   position: relative;
   aspect-ratio: 4 / 3;
+  overflow: hidden;
 
   img {
-    object-fit: cover;
+    @include cover-photo;
   }
 }
 
 .offer-card__title {
-  padding: $space-4;
+  flex: 0 0 auto;
+  padding: 0.75rem 0.85rem;
   font-family: $font-display;
-  font-size: 1.05rem;
-  line-height: 1.35;
+  font-size: 1.02rem;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.offers__description--compact {
+  color: $color-white;
+
+  strong {
+    font-weight: 700;
+  }
 }
 
 .offers__panel {

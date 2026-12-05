@@ -28,16 +28,18 @@ export function FlipCard({
     >
       <button
         type="button"
-        className="sr-only"
+        className="flip-card__toggle"
         aria-pressed={flipped}
         onClick={() => setFlipped((value) => !value)}
       >
-        {flipped ? `Pokaż przód karty: ${title}` : `Pokaż tył karty: ${title}`}
+        <span className="sr-only">
+          {flipped ? `Pokaż przód karty: ${title}` : `Pokaż tył karty: ${title}`}
+        </span>
       </button>
       <div className="flip-card__inner">
         <div className="flip-card__face flip-card__face--front">
           {front}
-          <p className="flip-card__hint">{hint}</p>
+          {hint ? <p className="flip-card__hint">{hint}</p> : null}
         </div>
         <div className="flip-card__face flip-card__face--back">{back}</div>
       </div>

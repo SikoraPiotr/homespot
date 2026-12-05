@@ -19,6 +19,7 @@ export default async function ReviewsPage() {
       <PageHero
         eyebrow={content.reviews.eyebrow}
         title={content.reviews.title}
+        titleBreakAfter={3}
         lead={content.reviews.lead}
         leadScript
         imageSrc={content.reviews.pageHeroImage}

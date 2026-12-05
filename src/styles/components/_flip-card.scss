@@ -2,8 +2,24 @@
 @use "../abstracts/mixins" as *;
 
 .flip-card {
+  position: relative;
   perspective: 1200px;
   min-height: 18rem;
+}
+
+.flip-card__toggle {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border: 0;
+  border-radius: $radius-m;
+  background: transparent;
+  cursor: pointer;
+}
+
+.flip-card.is-flipped .flip-card__toggle {
+  // Keep tap-to-unflip on empty back areas; links sit above via z-index.
+  z-index: 2;
 }
 
 .flip-card__inner {
@@ -15,13 +31,13 @@
   transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.flip-card.is-flipped .flip-card__inner,
-.flip-card:focus-within .flip-card__inner {
+.flip-card.is-flipped .flip-card__inner {
   transform: rotateY(180deg);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .flip-card:hover .flip-card__inner {
+  .flip-card:hover .flip-card__inner,
+  .flip-card:focus-within .flip-card__inner {
     transform: rotateY(180deg);
   }
 }
@@ -39,8 +55,16 @@
     linear-gradient(160deg, rgba($color-cyan, 0.16), transparent 42%),
     linear-gradient(340deg, rgba($color-indigo, 0.35), transparent 50%),
     $color-surface;
+  -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
   box-shadow: $shadow-soft, $shadow-glow;
+}
+
+/* iOS paints the rotated front through the back. Hide it once the flip has passed halfway. */
+.flip-card.is-flipped .flip-card__face--front {
+  visibility: hidden;
+  transition: visibility 0s linear 0.35s;
 }
 
 .flip-card__face::before {
@@ -66,7 +90,7 @@
 }
 
 .flip-card__face--back {
-  transform: rotateY(180deg);
+  transform: rotateY(180deg) translate3d(0, 0, 0);
   justify-content: center;
   background:
     linear-gradient(160deg, rgba($color-cyan, 0.18), transparent 50%),
@@ -167,8 +191,18 @@
 
 .flip-card--team .flip-card__face--front {
   justify-content: flex-end;
-  overflow: hidden;
+  overflow: visible;
   padding: 0;
+}
+
+.flip-card--team .flip-card__face::before {
+  z-index: 2;
+}
+
+.flip-card--team .flip-card__media {
+  inset: 0.7rem;
+  border-radius: calc(#{$radius-m} - 0.25rem);
+  overflow: hidden;
 }
 
 .flip-card--team .flip-card__media img {
@@ -178,6 +212,7 @@
 
 .flip-card__license {
   margin: 0.35rem 0 0;
+  min-height: 1.15em;
   color: $color-cyan;
   font-size: 0.82rem;
   letter-spacing: 0.02em;
@@ -186,27 +221,33 @@
 .flip-card__media {
   position: absolute;
   inset: 0;
+  overflow: hidden;
 }
 
 .flip-card__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  @include cover-photo;
 }
 
 .flip-card__overlay {
   position: absolute;
-  inset: auto 0 0;
-  padding: $space-5;
-  background: linear-gradient(transparent, rgba($color-oxford, 0.92));
+  inset: auto 0.7rem 0.7rem;
+  z-index: 1;
+  padding: $space-4 $space-4 $space-5;
+  border-radius: 0 0 calc(#{$radius-m} - 0.35rem) calc(#{$radius-m} - 0.35rem);
+  background: rgba($color-oxford, 0.78);
+  backdrop-filter: blur(3px);
 }
 
 .flip-card__meta {
+  position: relative;
+  z-index: 3;
   display: grid;
   gap: $space-3;
 }
 
 .flip-card__meta a {
+  position: relative;
+  z-index: 3;
   color: $color-cyan;
   text-decoration: underline;
   text-underline-offset: 0.2em;

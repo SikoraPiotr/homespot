@@ -34,7 +34,7 @@ export function Team({ content, showHeader = false }: TeamProps) {
               <FlipCard
                 className="flip-card--team"
                 title={member.name}
-                hint="Odwróć kartę, aby zobaczyć kontakt"
+                hint=""
                 front={
                   <>
                     <div className="flip-card__media">
@@ -49,14 +49,14 @@ export function Team({ content, showHeader = false }: TeamProps) {
                     <div className="flip-card__overlay">
                       <h3 className="flip-card__title">{member.name}</h3>
                       <p className="flip-card__subtitle">{member.role}</p>
-                      {member.license ? <p className="flip-card__license">{member.license}</p> : null}
+                      <p className="flip-card__license">{member.license || "\u00A0"}</p>
                     </div>
                   </>
                 }
                 back={
                   <div className="flip-card__meta">
                     <h3 className="flip-card__title">{member.name}</h3>
-                    {member.license ? <p className="flip-card__license">{member.license}</p> : null}
+                    <p className="flip-card__license">{member.license || "\u00A0"}</p>
                     <a href={`mailto:${member.email}`}>{member.email}</a>
                     <a href={`tel:${member.phone.replace(/\s+/g, "")}`}>{member.phone}</a>
                   </div>

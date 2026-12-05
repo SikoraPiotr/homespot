@@ -19,6 +19,7 @@ export default async function OffersPage() {
       <PageHero
         eyebrow={content.offers.eyebrow}
         title={content.offers.title}
+        titleBreakAfter={2}
         lead={content.offers.description}
         leadScript
         imageSrc={content.offers.pageHeroImage}

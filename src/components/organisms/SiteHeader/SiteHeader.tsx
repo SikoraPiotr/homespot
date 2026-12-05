@@ -120,7 +120,17 @@ export function SiteHeader({ navigation, social }: SiteHeaderProps) {
               onClick={() => setOpen((value) => !value)}
             >
               <span className="sr-only">{open ? "Zamknij menu" : "Otwórz menu"}</span>
-              <span aria-hidden="true">{open ? "✕" : "＋"}</span>
+              {open ? (
+                <span className="site-header__menu-close" aria-hidden="true">
+                  X
+                </span>
+              ) : (
+                <span className="site-header__menu-icon" aria-hidden="true">
+                  <span />
+                  <span />
+                  <span />
+                </span>
+              )}
             </button>
           </div>
         </div>

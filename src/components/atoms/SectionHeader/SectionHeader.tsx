@@ -23,7 +23,7 @@ export function SectionHeader({
       </h2>
       {lead ? (
         <p className={cn("section-header__lead", leadScript && "section-header__lead--script")}>
-          {lead}
+          {leadScript ? lead.trim().replace(/\s+/g, "\u00A0") : lead}
         </p>
       ) : null}
     </header>

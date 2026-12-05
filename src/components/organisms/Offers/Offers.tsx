@@ -60,7 +60,9 @@ export function Offers({ content, showHeader = false }: OffersProps) {
               {showHeader ? <p className="offers__description">{content.description}</p> : null}
               {!showHeader ? (
                 <p className="offers__description offers__description--compact">
-                  Przejście otworzy portal z aktualną bazą nieruchomości Homespot.
+                  <strong>
+                    Przejście otworzy portal z aktualną bazą nieruchomości naszego biura.
+                  </strong>
                 </p>
               ) : null}
             </div>

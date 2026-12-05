@@ -76,13 +76,20 @@
   overflow: hidden;
   border: 1px solid rgba($color-cyan, 0.22);
   box-shadow: $shadow-soft;
+  background: $color-surface;
 
   @include respond-up($bp-md) {
     min-height: 22rem;
   }
+}
+
+.about-story__figure-frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
 
   img {
-    object-fit: cover;
+    @include cover-photo;
   }
 }
 

@@ -12,6 +12,9 @@
   var menuButton = document.querySelector(".site-header__menu-btn");
   var drawer = document.getElementById("mobile-nav");
   if (menuButton && drawer) {
+    var menuOpenIcon = '<span class="site-header__menu-close" aria-hidden="true">X</span>';
+    var menuClosedIcon =
+      '<span class="site-header__menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>';
     menuButton.addEventListener("click", function () {
       var open = drawer.classList.toggle("is-open");
       menuButton.setAttribute("aria-expanded", open ? "true" : "false");
@@ -19,6 +22,10 @@
       document.body.style.overflow = open ? "hidden" : "";
       var label = menuButton.querySelector(".sr-only");
       if (label) label.textContent = open ? "Zamknij menu" : "Otwórz menu";
+      var glyph = menuButton.querySelector(".site-header__menu-icon, .site-header__menu-close");
+      if (glyph) {
+        glyph.outerHTML = open ? menuOpenIcon : menuClosedIcon;
+      }
     });
   }
 
@@ -41,12 +48,17 @@
     observer.observe(node);
   });
 
-  document.querySelectorAll(".flip-card button.sr-only").forEach(function (button) {
+  document.querySelectorAll(".flip-card__toggle").forEach(function (button) {
     button.addEventListener("click", function () {
       var card = button.closest(".flip-card");
       if (!card) return;
       var flipped = card.classList.toggle("is-flipped");
       button.setAttribute("aria-pressed", flipped ? "true" : "false");
+      var label = button.querySelector(".sr-only");
+      var title = (label && label.textContent ? label.textContent.replace(/^Pokaż (tył|przód) karty:\s*/, "") : "") || "kartę";
+      if (label) {
+        label.textContent = flipped ? "Pokaż przód karty: " + title : "Pokaż tył karty: " + title;
+      }
     });
   });
 
@@ -109,9 +121,10 @@
       var shown = visible();
       var max = Math.max(0, items.length - shown);
       index = Math.min(index, max);
-      var width = viewport.clientWidth;
-      var itemWidth = (width - (shown - 1) * 16) / shown;
-      if (trackEl) trackEl.style.transform = "translate3d(-" + (index * (itemWidth + 16)) + "px, 0, 0)";
+      viewport.style.setProperty("--reviews-visible", String(shown));
+      viewport.style.setProperty("--reviews-gap", "16px");
+      viewport.style.setProperty("--reviews-index", String(index));
+      if (trackEl) trackEl.style.transform = "";
       if (count) count.textContent = (index + 1) + "-" + Math.min(index + shown, items.length) + " z " + items.length;
       if (prev) prev.disabled = index <= 0;
       if (next) next.disabled = index >= max;

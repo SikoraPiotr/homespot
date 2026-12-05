@@ -40,12 +40,14 @@ export function AboutStory({ content }: AboutStoryProps) {
             </Reveal>
             <Reveal delay={2}>
               <figure className="about-story__figure">
-                <MediaImage
-                  src={section.imageSrc}
-                  alt={section.imageAlt}
-                  fill
-                  sizes="(max-width: 64rem) 100vw, 46vw"
-                />
+                <div className="about-story__figure-frame">
+                  <MediaImage
+                    src={section.imageSrc}
+                    alt={section.imageAlt}
+                    fill
+                    sizes="(max-width: 64rem) 100vw, 46vw"
+                  />
+                </div>
               </figure>
             </Reveal>
           </div>

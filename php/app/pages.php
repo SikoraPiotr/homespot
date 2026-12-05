@@ -68,7 +68,7 @@ function layout(array $content, string $path, string $title, string $description
     echo '<link rel="icon" href="/favicon.ico">';
     echo '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>';
     echo '<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Manrope:wght@400;500;600&family=Outfit:wght@500;600&display=swap" rel="stylesheet">';
-    echo '<link rel="stylesheet" href="/assets/site.css">';
+    echo '<link rel="stylesheet" href="/assets/site.css?v=20261205c">';
     echo '<style>:root{--font-display:"Outfit","Helvetica Neue",Arial,sans-serif;--font-body:"Manrope","Helvetica Neue",Arial,sans-serif;--font-script:"Caveat",cursive}</style>';
     echo '</head><body data-home="' . ($home ? '1' : '0') . '"><div class="page">';
     echo '<a class="skip-link" href="#main">Przejdź do treści</a>';
@@ -78,7 +78,7 @@ function layout(array $content, string $path, string $title, string $description
     echo '<nav class="site-header__nav" aria-label="Główne">' . $nav . '</nav>';
     echo '<div class="site-header__actions">' . social_list($content['social'] ?? [], 'site-header__social');
     echo '<a class="icon-link" href="/kontakt" aria-label="Przejdź do kontaktu"><span class="icon-link__glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7.5 12 13l8-5.5M5.5 19h13A1.5 1.5 0 0 0 20 17.5v-11A1.5 1.5 0 0 0 18.5 5h-13A1.5 1.5 0 0 0 4 6.5v11A1.5 1.5 0 0 0 5.5 19Z" stroke="currentColor" stroke-width="1.6"/></svg></span></a>';
-    echo '<button class="site-header__menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav"><span class="sr-only">Otwórz menu</span><span aria-hidden="true">＋</span></button>';
+    echo '<button class="site-header__menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav"><span class="sr-only">Otwórz menu</span><span class="site-header__menu-icon" aria-hidden="true"><span></span><span></span><span></span></span></button>';
     echo '</div></div></header>';
     echo '<div id="mobile-nav" class="site-header__drawer" aria-hidden="true"><nav aria-label="Mobilne">' . $drawer . '</nav></div>';
     echo '<main class="page__main" id="main">' . $body . '</main>';
@@ -92,10 +92,34 @@ function layout(array $content, string $path, string $title, string $description
     echo '</div></div></footer></div><script src="/assets/site.js"></script></body></html>';
 }
 
-function page_hero(string $eyebrow, string $title, string $image, string $alt, string $lead = '', bool $script = false, bool $team = false): string
+function title_with_break(string $title, int $breakAfter = 0): string
 {
-    $leadHtml = $lead !== '' ? '<p class="page-hero__lead' . ($script ? ' page-hero__lead--script' : '') . '">' . e($lead) . '</p>' : '';
-    return '<section class="page-hero' . ($team ? ' page-hero--team' : '') . '" aria-labelledby="page-hero-title"><div class="page-hero__media" aria-hidden="true">' . img($image, '') . '</div><div class="page-hero__veil" aria-hidden="true"></div><div class="page-hero__content"><p class="page-hero__eyebrow">' . e($eyebrow) . '</p><h1 class="page-hero__title" id="page-hero-title">' . e($title) . '</h1>' . $leadHtml . '</div><span class="sr-only">' . e($alt) . '</span></section>';
+    if ($breakAfter < 1) {
+        return e($title);
+    }
+    $words = preg_split('/\s+/u', trim($title)) ?: [];
+    if (count($words) <= $breakAfter) {
+        return e($title);
+    }
+    $first = e(implode("\u{00A0}", array_slice($words, 0, $breakAfter)));
+    $rest = e(implode("\u{00A0}", array_slice($words, $breakAfter)));
+    return '<span class="page-hero__title-segment">' . $first . '</span> <span class="page-hero__title-segment">' . $rest . '</span>';
+}
+
+function script_lead_html(string $lead): string
+{
+    $compact = preg_replace('/\s+/u', "\u{00A0}", trim($lead)) ?? $lead;
+    return e($compact);
+}
+
+function page_hero(string $eyebrow, string $title, string $image, string $alt, string $lead = '', bool $script = false, bool $team = false, int $titleBreakAfter = 0): string
+{
+    $leadHtml = '';
+    if ($lead !== '') {
+        $leadBody = $script ? script_lead_html($lead) : e($lead);
+        $leadHtml = '<p class="page-hero__lead' . ($script ? ' page-hero__lead--script' : '') . '">' . $leadBody . '</p>';
+    }
+    return '<section class="page-hero' . ($team ? ' page-hero--team' : '') . '" aria-labelledby="page-hero-title"><div class="page-hero__media" aria-hidden="true">' . img($image, '') . '</div><div class="page-hero__veil" aria-hidden="true"></div><div class="page-hero__content"><p class="page-hero__eyebrow">' . e($eyebrow) . '</p><h1 class="page-hero__title" id="page-hero-title">' . title_with_break($title, $titleBreakAfter) . '</h1>' . $leadHtml . '</div><span class="sr-only">' . e($alt) . '</span></section>';
 }
 
 function render_public(string $path): void
@@ -130,8 +154,8 @@ function render_public(string $path): void
     $body = match ($key) {
         'about' => page_hero((string) $section['eyebrow'], (string) $section['title'], (string) $section['pageHeroImage'], (string) $section['pageHeroAlt'], (string) $section['lead'], true) . about_body($section),
         'services' => page_hero((string) $section['eyebrow'], (string) $section['title'], (string) $section['pageHeroImage'], (string) $section['pageHeroAlt'], (string) $section['lead'], true) . services_body($section),
-        'offers' => page_hero((string) $section['eyebrow'], (string) $section['title'], (string) $section['pageHeroImage'], (string) $section['pageHeroAlt'], (string) $section['description'], true) . offers_body($section),
-        'reviews' => page_hero((string) $section['eyebrow'], (string) $section['title'], (string) $section['pageHeroImage'], (string) $section['pageHeroAlt'], (string) $section['lead'], true) . reviews_body($section),
+        'offers' => page_hero((string) $section['eyebrow'], (string) $section['title'], (string) $section['pageHeroImage'], (string) $section['pageHeroAlt'], (string) $section['description'], true, false, 2) . offers_body($section),
+        'reviews' => page_hero((string) $section['eyebrow'], (string) $section['title'], (string) $section['pageHeroImage'], (string) $section['pageHeroAlt'], (string) $section['lead'], true, false, 3) . reviews_body($section),
         'team' => page_hero((string) $section['eyebrow'], (string) $section['title'], (string) $section['pageHeroImage'], (string) $section['pageHeroAlt'], (string) $section['intro'], true, true) . team_body($section),
         'contact' => page_hero((string) $section['eyebrow'], (string) $section['title'], (string) $section['pageHeroImage'], (string) $section['pageHeroAlt']) . contact_body($section, $_GET['sent'] ?? null, $_GET['error'] ?? null),
     };
@@ -186,7 +210,7 @@ function about_body(array $about): string
             }
             $highlight .= '</p>';
         }
-        $html .= '<section class="section section--fog about-story__block' . $reverse . '"><div class="section__inner about-story__grid"><div class="reveal"><div class="about-story__copy"><p class="about-story__eyebrow">' . e($section['eyebrow'] ?? '') . '</p><h2 class="about-story__title">' . e($section['title'] ?? '') . '</h2><div class="about-story__text">' . $paragraphs . '</div>' . $highlight . '</div></div><div class="reveal reveal--delay-2"><figure class="about-story__figure">' . img((string) ($section['imageSrc'] ?? ''), (string) ($section['imageAlt'] ?? '')) . '</figure></div></div></section>';
+        $html .= '<section class="section section--fog about-story__block' . $reverse . '"><div class="section__inner about-story__grid"><div class="reveal"><div class="about-story__copy"><p class="about-story__eyebrow">' . e($section['eyebrow'] ?? '') . '</p><h2 class="about-story__title">' . e($section['title'] ?? '') . '</h2><div class="about-story__text">' . $paragraphs . '</div>' . $highlight . '</div></div><div class="reveal reveal--delay-2"><figure class="about-story__figure"><div class="about-story__figure-frame">' . img((string) ($section['imageSrc'] ?? ''), (string) ($section['imageAlt'] ?? '')) . '</div></figure></div></div></section>';
     }
     $html .= '<section class="section section--deep about-story__closing" aria-label="Podsumowanie"><div class="section__inner"><div class="reveal"><div class="about-story__closing-box"><p class="about-story__closing-title">' . e($about['closingTitle'] ?? '') . '</p><p class="about-story__closing-text">' . e($about['closingText'] ?? '') . '</p></div></div></div></section></div>';
     return $html;
@@ -197,7 +221,7 @@ function services_body(array $services): string
     $cards = '';
     foreach ($services['items'] ?? [] as $item) {
         $media = !empty($item['imageSrc']) ? '<div class="flip-card__media">' . img((string) $item['imageSrc'], '') . '</div>' : '';
-        $cards .= '<article class="flip-card flip-card--service flip-card--service-photo"><button type="button" class="sr-only" aria-pressed="false">Pokaż tył karty: ' . e($item['title'] ?? '') . '</button><div class="flip-card__inner"><div class="flip-card__face flip-card__face--front">' . $media . '<div class="flip-card__overlay flip-card__overlay--service-center"><h3 class="flip-card__title">' . e($item['title'] ?? '') . '</h3><p class="flip-card__subtitle">' . e($item['subtitle'] ?? '') . '</p></div><p class="flip-card__hint">Najechanie lub fokus odwraca kartę</p></div><div class="flip-card__face flip-card__face--back"><p class="flip-card__text">' . e($item['description'] ?? '') . '</p></div></div></article>';
+        $cards .= '<article class="flip-card flip-card--service flip-card--service-photo"><button type="button" class="flip-card__toggle" aria-pressed="false"><span class="sr-only">Pokaż tył karty: ' . e($item['title'] ?? '') . '</span></button><div class="flip-card__inner"><div class="flip-card__face flip-card__face--front">' . $media . '<div class="flip-card__overlay flip-card__overlay--service-center"><h3 class="flip-card__title">' . e($item['title'] ?? '') . '</h3><p class="flip-card__subtitle">' . e($item['subtitle'] ?? '') . '</p></div><p class="flip-card__hint">Dotknij kartę, aby zobaczyć więcej</p></div><div class="flip-card__face flip-card__face--back"><p class="flip-card__text">' . e($item['description'] ?? '') . '</p></div></div></article>';
     }
     return '<section class="section section--lux"><div class="section__inner"><div class="services__grid">' . $cards . '</div></div></section>';
 }
@@ -212,7 +236,7 @@ function offers_body(array $offers): string
         }
         $cards .= '<li><a class="offer-card" href="' . e($href) . '" target="_blank" rel="noreferrer noopener"><span class="offer-card__media">' . img((string) ($item['imageSrc'] ?? ''), '') . '</span><span class="offer-card__title">' . e($item['title'] ?? '') . '</span><span class="sr-only">' . e($item['imageAlt'] ?? '') . '. Otwiera się w nowej karcie.</span></a></li>';
     }
-    return '<section class="section section--deep section--lux"><div class="section__inner"><ul class="offer-board">' . $cards . '</ul><div class="reveal"><div class="offers__panel"><div><h2 class="sr-only">Portal ofert</h2><p class="offers__description offers__description--compact">Przejście otworzy portal z aktualną bazą nieruchomości Homespot.</p></div><a class="button button--primary" href="' . e($offers['ctaHref'] ?? '#') . '" target="_blank" rel="noreferrer noopener">' . e($offers['ctaLabel'] ?? 'Zobacz oferty') . '</a></div></div></div></section>';
+    return '<section class="section section--deep section--lux"><div class="section__inner"><ul class="offer-board">' . $cards . '</ul><div class="reveal"><div class="offers__panel"><div><h2 class="sr-only">Portal ofert</h2><p class="offers__description offers__description--compact"><strong>Przejście otworzy portal z aktualną bazą nieruchomości naszego biura.</strong></p></div><a class="button button--primary" href="' . e($offers['ctaHref'] ?? '#') . '" target="_blank" rel="noreferrer noopener">' . e($offers['ctaLabel'] ?? 'Zobacz oferty') . '</a></div></div></div></section>';
 }
 
 function reviews_body(array $reviews): string
@@ -227,16 +251,17 @@ function reviews_body(array $reviews): string
         $cards .= '<div class="reviews__item"><figure class="review-card"><blockquote class="review-card__quote"><p>' . e($review['quote'] ?? '') . '</p></blockquote><figcaption class="review-card__meta"><span class="review-card__stars" aria-hidden="true">' . str_repeat('★', $rating) . str_repeat('☆', 5 - $rating) . '</span><span class="sr-only">Ocena ' . $rating . ' na 5</span><span class="review-card__author">' . e($review['author'] ?? '') . '</span></figcaption></figure></div>';
     }
     $total = count($items);
-    return '<section class="section section--fog" aria-label="Lista opinii"><div class="section__inner"><div class="reviews__carousel"><div class="reviews__toolbar"><p class="reviews__count">1-' . min(1, $total) . ' z ' . $total . '</p><div class="reviews__controls"><button class="button button--ghost" type="button" data-reviews="prev" aria-label="Poprzednie opinie">←</button><button class="button button--ghost" type="button" data-reviews="next" aria-label="Następne opinie">→</button></div></div><div class="reviews__viewport" style="--reviews-visible:1;--reviews-gap:16px"><div class="reviews__track">' . $cards . '</div></div></div></div></section>';
+    return '<section class="section section--fog" aria-label="Lista opinii"><div class="section__inner"><div class="reviews__carousel"><div class="reviews__toolbar"><p class="reviews__count">1-' . min(1, $total) . ' z ' . $total . '</p><div class="reviews__controls"><button class="button button--ghost" type="button" data-reviews="prev" aria-label="Poprzednie opinie">←</button><button class="button button--ghost" type="button" data-reviews="next" aria-label="Następne opinie">→</button></div></div><div class="reviews__viewport" style="--reviews-visible:1;--reviews-gap:16px;--reviews-index:0"><div class="reviews__track">' . $cards . '</div></div></div></div></section>';
 }
 
 function team_body(array $team): string
 {
     $cards = '';
     foreach ($team['members'] ?? [] as $member) {
-        $license = !empty($member['license']) ? '<p class="flip-card__license">' . e($member['license']) . '</p>' : '';
+        $licenseText = !empty($member['license']) ? e((string) $member['license']) : '&nbsp;';
+        $license = '<p class="flip-card__license">' . $licenseText . '</p>';
         $phone = preg_replace('/\s+/', '', (string) ($member['phone'] ?? '')) ?? '';
-        $cards .= '<article class="flip-card flip-card--team"><button type="button" class="sr-only" aria-pressed="false">Pokaż tył karty: ' . e($member['name'] ?? '') . '</button><div class="flip-card__inner"><div class="flip-card__face flip-card__face--front"><div class="flip-card__media">' . img((string) ($member['imageSrc'] ?? ''), (string) ($member['imageAlt'] ?? '')) . '</div><div class="flip-card__overlay"><h3 class="flip-card__title">' . e($member['name'] ?? '') . '</h3><p class="flip-card__subtitle">' . e($member['role'] ?? '') . '</p>' . $license . '</div><p class="flip-card__hint">Odwróć kartę, aby zobaczyć kontakt</p></div><div class="flip-card__face flip-card__face--back"><div class="flip-card__meta"><h3 class="flip-card__title">' . e($member['name'] ?? '') . '</h3>' . $license . '<a href="mailto:' . e($member['email'] ?? '') . '">' . e($member['email'] ?? '') . '</a><a href="tel:' . e($phone) . '">' . e($member['phone'] ?? '') . '</a></div></div></div></article>';
+        $cards .= '<article class="flip-card flip-card--team"><button type="button" class="flip-card__toggle" aria-pressed="false"><span class="sr-only">Pokaż tył karty: ' . e($member['name'] ?? '') . '</span></button><div class="flip-card__inner"><div class="flip-card__face flip-card__face--front"><div class="flip-card__media">' . img((string) ($member['imageSrc'] ?? ''), (string) ($member['imageAlt'] ?? '')) . '</div><div class="flip-card__overlay"><h3 class="flip-card__title">' . e($member['name'] ?? '') . '</h3><p class="flip-card__subtitle">' . e($member['role'] ?? '') . '</p>' . $license . '</div></div><div class="flip-card__face flip-card__face--back"><div class="flip-card__meta"><h3 class="flip-card__title">' . e($member['name'] ?? '') . '</h3>' . $license . '<a href="mailto:' . e($member['email'] ?? '') . '">' . e($member['email'] ?? '') . '</a><a href="tel:' . e($phone) . '">' . e($member['phone'] ?? '') . '</a></div></div></div></article>';
     }
     return '<section class="section section--fog section--lux"><div class="section__inner"><div class="team__grid">' . $cards . '</div><p class="team__join">' . e($team['joinText'] ?? '') . ' <a class="team__join-link" href="mailto:' . e($team['joinEmail'] ?? '') . '">' . e($team['joinLinkLabel'] ?? '') . '</a></p></div></section>';
 }

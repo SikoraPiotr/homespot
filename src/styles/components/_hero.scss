@@ -28,9 +28,7 @@
 }
 
 .hero__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  @include cover-photo;
   transform: scale(1.1);
   animation: hero-kenburns 32s ease-in-out infinite alternate;
 }
@@ -182,9 +180,13 @@
   z-index: 3;
   @include container;
   width: 100%;
-  padding-block: calc(#{$header-h} + #{$space-7}) $space-8;
+  padding-block: calc(#{$header-h} + #{$space-7}) 6.5rem;
   display: grid;
   gap: $space-6;
+
+  @include respond-up($bp-md) {
+    padding-bottom: $space-8;
+  }
 }
 
 .hero__brand-line {
@@ -256,19 +258,26 @@
 
 .hero__scroll {
   position: absolute;
-  left: 50%;
-  bottom: 1.4rem;
+  right: $gutter-inline;
+  bottom: 1.25rem;
   z-index: 3;
   display: grid;
   justify-items: center;
   gap: 0.45rem;
-  transform: translateX(-50%);
   color: rgba($color-white, 0.7);
   font-family: $font-display;
   font-size: 0.68rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   text-decoration: none;
+  pointer-events: auto;
+
+  @include respond-up($bp-md) {
+    right: auto;
+    left: 50%;
+    bottom: 1.4rem;
+    transform: translateX(-50%);
+  }
 }
 
 .hero__scroll-line {
